@@ -42,7 +42,9 @@ function Login() {
     },
   });
 
-  if (session.data) return <Navigate to="/" replace />;
+  if (session.data) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <AccessLayout>
@@ -56,7 +58,9 @@ function Login() {
             noValidate
             onSubmit={(event) => {
               event.preventDefault();
-              if (form.state.isSubmitting) return;
+              if (form.state.isSubmitting) {
+                return;
+              }
               setFormError("");
               void form.handleSubmit();
             }}

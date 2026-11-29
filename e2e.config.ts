@@ -6,7 +6,9 @@ const byteplus = createOpenAICompatible({
   name: "byteplus",
   baseURL: "https://ark.ap-southeast.bytepluses.com/api/v3",
   apiKey: () => {
-    if (!process.env.ARK_API_KEY) throw new Error("Set ARK_API_KEY to run BytePlus agent steps.");
+    if (!process.env.ARK_API_KEY) {
+      throw new Error("Set ARK_API_KEY to run BytePlus agent steps.");
+    }
     return process.env.ARK_API_KEY;
   },
 });
