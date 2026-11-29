@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 
 export function SessionState({ failed, retry }: { failed?: boolean; retry?: () => void }) {
-  if (!failed) return <p role="status">Checking your session…</p>;
+  if (!failed) {
+    return <p role="status">Checking your session…</p>;
+  }
 
   return (
     <div className="access-form">

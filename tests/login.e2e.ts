@@ -15,6 +15,8 @@ describe("authentication", () => {
     await expect(screen.getByRole("heading", "Workspace")).toBeVisible();
     await expect(screen.getByText(account.username, { exact: true })).toBeVisible();
 
-    if (process.env.E2E_RECORD_VIDEO === "1") await holdVideoFrame(1500);
+    if (process.env.E2E_RECORD_VIDEO === "1") {
+      await holdVideoFrame(1500);
+    }
   });
 });

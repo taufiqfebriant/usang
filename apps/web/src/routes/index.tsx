@@ -13,7 +13,9 @@ function Workspace() {
   const signOut = useMutation({
     mutationFn: async () => {
       const { error } = await auth.signOut();
-      if (error) throw new Error("Sign-out failed.");
+      if (error) {
+        throw new Error("Sign-out failed.");
+      }
     },
     onSuccess: async () => {
       await queryClient.cancelQueries({ queryKey: sessionOptions.queryKey });
@@ -21,7 +23,9 @@ function Workspace() {
     },
   });
 
-  if (session.data === null) return <Navigate to="/login" replace />;
+  if (session.data === null) {
+    return <Navigate to="/login" replace />;
+  }
 
   return (
     <AccessLayout>

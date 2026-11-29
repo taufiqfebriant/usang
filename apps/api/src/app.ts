@@ -24,10 +24,14 @@ export function createApp({
   const router = api.router({
     me: api.me.handler(async ({ context, errors }) => {
       const session = await auth.api.getSession({ headers: context.headers });
-      if (!session) throw errors.UNAUTHORIZED();
+      if (!session) {
+        throw errors.UNAUTHORIZED();
+      }
 
       const user = getUserEmail.runSync(database, { id: session.user.id });
-      if (!user) throw errors.UNAUTHORIZED();
+      if (!user) {
+        throw errors.UNAUTHORIZED();
+      }
       return user;
     }),
   });
@@ -50,10 +54,14 @@ export function createApp({
       );
 
       for (const [name, value] of response.headers) {
-        if (name !== "set-cookie") reply.header(name, value);
+        if (name !== "set-cookie") {
+          reply.header(name, value);
+        }
       }
       const cookies = response.headers.getSetCookie();
-      if (cookies.length) reply.header("set-cookie", cookies);
+      if (cookies.length) {
+        reply.header("set-cookie", cookies);
+      }
       return reply.code(response.status).send(response.body ? await response.text() : null);
     },
   });

@@ -19,7 +19,9 @@ export const sessionOptions = queryOptions({
     try {
       return await client.me(undefined, { signal });
     } catch (error) {
-      if (error instanceof ORPCError && error.code === "UNAUTHORIZED") return null;
+      if (error instanceof ORPCError && error.code === "UNAUTHORIZED") {
+        return null;
+      }
       throw error;
     }
   },

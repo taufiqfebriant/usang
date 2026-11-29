@@ -11,7 +11,7 @@ import { createApp } from "../src/app.ts";
 import { createAuth } from "../src/auth.ts";
 import { openDatabase } from "../src/db.ts";
 
-const port = z.coerce.number().int().min(1).max(65535).parse(process.argv[2]);
+const port = z.coerce.number().int().min(1).max(65_535).parse(process.argv[2]);
 const { E2E_EMAIL: email, E2E_PASSWORD: password } = z
   .object({ E2E_EMAIL: z.email(), E2E_PASSWORD: z.string().min(8) })
   .parse(process.env);
@@ -45,7 +45,9 @@ try {
     process.once("SIGINT", stop);
     try {
       const [code] = await once(web, "exit");
-      if (code) process.exitCode = code;
+      if (code) {
+        process.exitCode = code;
+      }
     } finally {
       process.off("SIGTERM", stop);
       process.off("SIGINT", stop);

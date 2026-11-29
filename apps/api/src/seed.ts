@@ -2,7 +2,9 @@ import { createAuth } from "./auth.ts";
 import { config } from "./config.ts";
 import { openDatabase } from "./db.ts";
 
-if (process.env.NODE_ENV === "production") throw new Error("Seeding is disabled in production.");
+if (process.env.NODE_ENV === "production") {
+  throw new Error("Seeding is disabled in production.");
+}
 
 const origin = new URL(config.BETTER_AUTH_URL);
 if (!["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname)) {
