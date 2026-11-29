@@ -20,7 +20,13 @@ Only the local seed can create an account. Sign-up, password reset, and email ve
 
 ## Checks
 
-Run `nub run lint`, `nub run format:check`, `nub run typecheck`, `nub run test`, and `nub run build` from the root. Reylo needs the migrated development SQLite database for type checking. The API test uses its own temporary database.
+Run `nub run check` from the root. It runs lint, formatting, type checks, tests, build, and browser tests. Reylo needs the migrated development SQLite database for type checking. The API test uses its own temporary database.
+
+### Pull request signoff
+
+Install the GitHub CLI extension once with `gh extension install basecamp/gh-signoff`.
+
+For each PR commit, run `nub run check` with a clean working tree. Only sign off if all checks pass, including browser tests. Push that commit, run `gh signoff`, and verify the `signoff` status on the PR. Repeat after any new commit. `gh signoff` records the status for the commit; it does not run checks.
 
 ### Browser tests
 

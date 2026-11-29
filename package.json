@@ -15,7 +15,8 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "test:e2e": "varlock run --path ./tests/env/ -- nubx e2e run",
-    "test:e2e:video": "varlock run --path ./tests/env/ -- env E2E_RECORD_VIDEO=1 nubx e2e run --video=on"
+    "test:e2e:video": "varlock run --path ./tests/env/ -- env E2E_RECORD_VIDEO=1 nubx e2e run --video=on",
+    "check": "nub run lint && nub run format:check && nub run typecheck && nub run test && nub run build && nub run test:e2e"
   },
   "devDependencies": {
     "@ai-sdk/openai-compatible": "^3.0.0",
