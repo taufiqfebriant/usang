@@ -11,7 +11,7 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "lint": "oxlint apps/api oxlint.config.ts oxlint-plugin-usang.mjs && oxlint --type-aware apps/web packages tests e2e.config.ts",
+    "lint": "oxlint apps/api oxlint.config.ts tooling/oxlint && oxlint --type-aware apps/web packages tests e2e.config.ts",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "test:e2e": "varlock run --path ./tests/env/ -- nubx e2e run",
