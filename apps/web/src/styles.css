@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --surface: #faf8f5;
+  --paper: #ffffff;
+  --ink: #252422;
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --input: #928c84;
+  --muted: #ede9e3;
+  --muted-foreground: #625d56;
+  --ring: #645b50;
+  --destructive: #a12928;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-background: var(--paper);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-input: var(--input);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+}
+
+.access {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 2rem 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.access-content {
+  display: grid;
+  width: min(100%, 22.5rem);
+  gap: 2rem;
+}
+
+.access-form h1 {
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.intro {
+  margin-block: 0.5rem 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.access-form form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .password-toggle {
+  position: absolute;
+  inset: 0.25rem 0.25rem 0.25rem auto;
+  min-height: 0;
+  border-color: transparent;
+  padding-inline: 0.75rem;
+  background: transparent;
+  color: var(--primary);
+}
+
+.password-field .password-toggle:hover {
+  background: var(--muted);
+}
+
+.access-form [role="alert"] {
+  margin-bottom: 0.25rem;
+  color: var(--destructive);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.account-email {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@usang/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nub watch src/index.ts",
+    "start": "nub src/index.ts",
+    "db:migrate": "reylo migrate dev",
+    "db:deploy": "reylo migrate deploy",
+    "db:seed": "nub src/seed.ts",
+    "typecheck": "tsc --noEmit --runExternalCode",
+    "test": "node --import reylo/register --test src/app.test.ts"
+  },
+  "dependencies": {
+    "@orpc/openapi": "latest",
+    "@orpc/server": "latest",
+    "@usang/api-contract": "workspace:*",
+    "better-auth": "1.7.26",
+    "fastify": "latest",
+    "reylo": "0.8.0",
+    "varlock": "latest",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "7.1.0-dev.20261119.1"
+  }
+}

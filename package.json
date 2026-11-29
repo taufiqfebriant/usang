@@ -1,0 +1,36 @@
+{
+  "name": "usang",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "oxlint apps packages tests e2e.config.ts",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "test:e2e": "varlock run --path ./tests/env/ -- nubx e2e run",
+    "test:e2e:video": "varlock run --path ./tests/env/ -- env E2E_RECORD_VIDEO=1 nubx e2e run --video=on"
+  },
+  "devDependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.0",
+    "@e2e-dev/core": "^0.24.0",
+    "@e2e-dev/web": "^0.16.1",
+    "ai": "^7.0.0",
+    "e2e": "^0.24.0",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "turbo": "2.11.13",
+    "varlock": "^1.25.0",
+    "zod": "^4.1.8"
+  },
+  "engines": {
+    "node": "26.13.1"
+  },
+  "packageManager": "nub@0.11.1"
+}

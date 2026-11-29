@@ -1,0 +1,19 @@
+{
+  "name": "@usang/api-contract",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./v1": "./src/v1.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@orpc/contract": "latest",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.0"
+  }
+}
