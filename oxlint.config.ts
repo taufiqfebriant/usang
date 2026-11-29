@@ -6,7 +6,7 @@ export default defineConfig({
   env: cloudflare.env,
   ignorePatterns: [...(cloudflare.ignorePatterns ?? []), "**/routeTree.gen.ts"],
   options: { typeAware: false },
-  jsPlugins: [{ name: "usang", specifier: "./oxlint-plugin-usang.mjs" }],
+  jsPlugins: [{ name: "usang", specifier: "./tooling/oxlint/usang.mts" }],
   rules: { "usang/no-source-comments": "error" },
   overrides: [
     {

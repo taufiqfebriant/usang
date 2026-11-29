@@ -1,3 +1,7 @@
+import type { RuleTester } from "oxlint/plugins-dev";
+
+type OxlintRule = Parameters<RuleTester["run"]>[1];
+
 const tripleSlashReference = /^\/\s*<reference\s+(?:types|path|lib)=("[^"]+"|'[^']+')\s*\/>$/u;
 const expectTypeError = /^@ts-expect-error(?:\s|:|$)/u;
 
@@ -26,5 +30,5 @@ export default {
         };
       },
     },
-  },
+  } satisfies Record<string, OxlintRule>,
 };
