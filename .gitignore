@@ -1,5 +1,9 @@
-.agents/skills/
-.claude/skills/
+/.agents/skills/*
+!/.agents/skills/no-comments/
+/.agents/skills/no-comments/*
+!/.agents/skills/no-comments/SKILL.md
+/.claude/skills/*
+!/.claude/skills/no-comments
 node_modules/
 .turbo/
 .tanstack/
